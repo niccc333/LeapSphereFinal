@@ -513,6 +513,8 @@
     const pair = [loop, intro];
     const extras = loop.querySelectorAll('.adam__ring, .adam__track');
     const nodes = loop.querySelectorAll('.adam__nodes li');
+    const haloGreen = loop.querySelector('.adam__halo--green');
+    const haloWhite = loop.querySelector('.adam__halo--white');
 
     // Page coordinates of an element's centre, ignoring transforms.
     const centre = (el) => {
@@ -543,6 +545,11 @@
         y: offset.y * (1 - p),
         scale: HERO_SCALE + (1 - HERO_SCALE) * grow(step(p, 0.25, 0.6)),
       });
+      // Halo goes from white in the hero to the moss glow as it grows
+      // (an opacity cross-fade, so it doesn't repaint on every scroll frame).
+      const green = step(p, 0.1, 0.5);
+      gsap.set(haloGreen, { opacity: green });
+      gsap.set(haloWhite, { opacity: 1 - green });
       gsap.set(extras, { opacity: step(p, 0.5, 0.45) });
       nodes.forEach((li, i) => gsap.set(li, { opacity: step(p, 0.6 + i * 0.03, 0.25) }));
       gsap.set(intro, { opacity: step(p, 0.65, 0.3) });
@@ -556,6 +563,15 @@
     });
     measure();
     render(0);
+    // The loop now sits in the hero, so the CSS placeholder bubble can go.
+    root.classList.add('adam-ready');
+
+    // Pause the looping CSS animations while the diagram is off screen.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        loop.classList.toggle('is-offscreen', !entry.isIntersecting);
+      }).observe(loop);
+    }
   }
 
   // Types out the loss section title once it scrolls into view.
