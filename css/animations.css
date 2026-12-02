@@ -1,0 +1,275 @@
+/* Animations page: each home-page section as one calm, looping scene.
+   Base styles are the settled ("held") frame, so reduced motion shows a
+   complete picture. Keyframes start from the opening frame.
+   Every scene is paused until it is on screen (.motion / .is-playing). */
+
+.anim-intro { padding-bottom: var(--s-lg); }
+
+.anim-section { position: relative; padding: var(--s-xl) 0; }
+.anim-section--meadow { background: linear-gradient(180deg, rgba(var(--meadow-rgb), 0.75), rgba(var(--meadow-rgb), 0.35)); }
+.anim-section--horizon {
+  padding-bottom: calc(var(--s-xl) + var(--s-2xl));
+  background: linear-gradient(180deg, var(--linen) 0%, var(--linen) 55%, rgba(var(--lime-rgb), 0.55) 80%, rgba(var(--lime-rgb), 0.95) 93%, #8f9a2c 100%);
+}
+
+.anim-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2xs) var(--s-md); margin-bottom: var(--s-md); }
+.anim-head h2 { font-size: clamp(1.6rem, 1.2vw + 1.1rem, 2.2rem); }
+.anim-num { margin: 0; display: inline-flex; align-items: center; gap: var(--s-xs); font-size: 0.875rem; font-weight: 600; color: var(--forest); }
+.anim-num span {
+  display: inline-grid; place-items: center;
+  min-width: 34px; height: 34px; padding: 0 var(--s-2xs);
+  border-radius: var(--r-pill);
+  background: var(--forest); color: var(--linen);
+  font-family: var(--serif); font-weight: 700;
+}
+
+.anim-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, rgba(var(--meadow-rgb), 0.9) 0%, rgba(var(--linen-rgb), 0.9) 100%);
+  border: 2px solid var(--line);
+}
+.anim-section--meadow .anim-stage { background: var(--linen); }
+.anim-section--horizon .anim-stage { background: rgba(var(--linen-rgb), 0.9); }
+.anim-note { margin-top: var(--s-xs); }
+
+.anim-svg { width: 100%; height: auto; }
+
+/* ---------- Shared SVG text and shapes ---------- */
+.anim-svg text { font-family: var(--sans); fill: var(--forest); text-anchor: middle; }
+.anim-svg .a-left { text-anchor: start; }
+.anim-svg .a-right { text-anchor: end; }
+.a-label { font-size: 18px; font-weight: 600; text-anchor: start !important; fill: rgba(var(--forest-rgb), 0.7) !important; }
+.a-title { font-family: var(--serif) !important; font-weight: 600; font-size: 26px; text-anchor: start !important; }
+.a-body { font-size: 21px; }
+.a-small { font-size: 16px; fill: rgba(var(--forest-rgb), 0.72) !important; }
+.a-caption { font-size: 18px; font-weight: 600; }
+.a-card { fill: var(--linen); stroke: rgba(var(--forest-rgb), 0.1); stroke-width: 2; }
+.a-slot { fill: none; stroke: rgba(var(--forest-rgb), 0.22); stroke-width: 2; stroke-dasharray: 4 5; }
+.a-track { fill: rgba(var(--forest-rgb), 0.07); }
+.a-chip { fill: var(--linen); stroke: rgba(var(--forest-rgb), 0.16); stroke-width: 2; }
+.a-chip--lime { stroke: rgba(var(--lime-rgb), 0.9); }
+.a-chip-text { font-size: 18px; font-weight: 500; }
+.a-lime { fill: var(--lime); }
+.a-divider { stroke: rgba(var(--forest-rgb), 0.1); stroke-width: 2; }
+.a-track-line { stroke: rgba(var(--forest-rgb), 0.1); stroke-width: 2; }
+.a-grid { stroke: rgba(var(--forest-rgb), 0.06); stroke-width: 2; }
+.a-axis { stroke: rgba(var(--forest-rgb), 0.18); stroke-width: 2; }
+
+.a-breathe { transform-box: fill-box; transform-origin: center; animation: a-breathe 12s var(--ease-calm) infinite both; }
+@keyframes a-breathe { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.06); opacity: 1; } }
+
+/* ---------- 01 Hero ---------- */
+.a1-f { fill: rgba(var(--forest-rgb), 0.18); animation: a-float 9s ease-in-out infinite alternate both; animation-delay: var(--d); }
+@keyframes a-float { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
+
+.a1-dot { fill: var(--forest); animation: 14s var(--ease-calm) infinite both; }
+.a1-dot--1 { transform: translate(390px, 30px); animation-name: a1-m1; }
+.a1-dot--2 { transform: translate(270px, -40px); animation-name: a1-m2; }
+.a1-dot--3 { transform: translate(450px, -40px); fill: var(--lime); animation-name: a1-m3; }
+@keyframes a1-m1 {
+  0%, 4% { transform: translate(0, 0); opacity: 0; }
+  8% { transform: translate(0, 0); opacity: 0.4; }
+  26%, 84% { transform: translate(390px, 30px); opacity: 1; }
+  94%, 100% { transform: translate(390px, 30px); opacity: 0; }
+}
+@keyframes a1-m2 {
+  0%, 10% { transform: translate(0, 0); opacity: 0; }
+  14% { transform: translate(0, 0); opacity: 0.4; }
+  32%, 84% { transform: translate(270px, -40px); opacity: 1; }
+  94%, 100% { transform: translate(270px, -40px); opacity: 0; }
+}
+@keyframes a1-m3 {
+  0%, 16% { transform: translate(0, 0); opacity: 0; fill: var(--forest); }
+  20% { transform: translate(0, 0); opacity: 0.4; fill: var(--forest); }
+  40% { transform: translate(450px, -40px); opacity: 1; fill: var(--forest); }
+  46%, 84% { transform: translate(450px, -40px); opacity: 1; fill: var(--lime); }
+  94%, 100% { transform: translate(450px, -40px); opacity: 0; fill: var(--lime); }
+}
+
+.a1-fill { fill: rgba(var(--forest-rgb), 0.45); transform-box: fill-box; transform-origin: left center; animation: 14s var(--ease-calm) infinite both; }
+.a1-fill--1 { animation-name: a1-fill1; }
+.a1-fill--2 { animation-name: a1-fill2; }
+.a1-fill--3 { fill: var(--lime); animation-name: a1-fill3; }
+@keyframes a1-fill1 { 0%, 26% { transform: scaleX(0); opacity: 1; } 36%, 84% { transform: scaleX(1); opacity: 1; } 94%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes a1-fill2 { 0%, 32% { transform: scaleX(0); opacity: 1; } 42%, 84% { transform: scaleX(1); opacity: 1; } 94%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes a1-fill3 { 0%, 42% { transform: scaleX(0); opacity: 1; } 52%, 84% { transform: scaleX(1); opacity: 1; } 94%, 100% { transform: scaleX(1); opacity: 0; } }
+
+.a1-you { font-size: 18px; font-weight: 600; text-anchor: start !important; animation: a1-you 14s var(--ease-calm) infinite both; }
+@keyframes a1-you { 0%, 46% { opacity: 0; transform: translateY(6px); } 54%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
+
+/* ---------- 02 Two cards ---------- */
+.a2-chip { transform-box: fill-box; transform-origin: center; animation: a2-gather 14s var(--ease-calm) infinite both; }
+@keyframes a2-gather {
+  0%, 16% { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+  42%, 80% { transform: none; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+}
+.a2-line { fill: none; stroke: rgba(var(--forest-rgb), 0.28); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 0; animation: a2-line 14s var(--ease-calm) infinite both; }
+@keyframes a2-line { 0%, 42% { stroke-dashoffset: 1; } 54%, 80% { stroke-dashoffset: 0; } 90%, 100% { stroke-dashoffset: 1; } }
+.a2-ring { fill: var(--linen); stroke: var(--forest); stroke-width: 9; }
+.a2-core { animation: a2-core 14s var(--ease-calm) infinite both; }
+@keyframes a2-core { 0%, 34% { opacity: 0; } 46%, 82% { opacity: 1; } 92%, 100% { opacity: 0; } }
+.a2-say { animation: a2-say 14s var(--ease-calm) infinite both; }
+@keyframes a2-say { 0%, 50% { opacity: 0; } 58%, 82% { opacity: 1; } 90%, 100% { opacity: 0; } }
+
+.a2-firm { fill: rgba(var(--forest-rgb), 0.26); }
+.a2-yours { fill: var(--lime); transform-box: fill-box; transform-origin: center; transform: scale(1.3); animation: a2-yours 14s var(--ease-calm) infinite both; }
+@keyframes a2-yours {
+  0%, 30% { fill: rgba(var(--forest-rgb), 0.1); transform: scale(1); }
+  38%, 84% { fill: var(--lime); transform: scale(1.3); }
+  94%, 100% { fill: rgba(var(--forest-rgb), 0.1); transform: scale(1); }
+}
+.a2-pulse { fill: none; stroke: var(--lime); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; animation: a2-pulse 14s ease-out infinite both; }
+@keyframes a2-pulse { 0%, 34% { opacity: 0; transform: scale(1); } 37% { opacity: 0.9; transform: scale(1.2); } 56%, 100% { opacity: 0; transform: scale(3.2); } }
+.a2-found { animation: a2-found 14s var(--ease-calm) infinite both; }
+@keyframes a2-found { 0%, 38% { opacity: 0; transform: translateY(6px); } 46%, 84% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; } }
+.a2-lens { transform: translate(719px, 300px); animation: a2-lens 14s linear infinite both; }
+.a2-lens-ring { fill: none; stroke: var(--forest); stroke-width: 4; stroke-linecap: round; }
+@keyframes a2-lens {
+  0% { transform: translate(540px, 300px); opacity: 0; }
+  5% { transform: translate(540px, 300px); opacity: 1; }
+  60% { transform: translate(900px, 300px); opacity: 1; }
+  68%, 100% { transform: translate(900px, 300px); opacity: 0; }
+}
+
+/* ---------- 03 Proof strip ---------- */
+.a3-track { fill: none; stroke: rgba(var(--forest-rgb), 0.08); stroke-width: 16; }
+.a3-arc { fill: none; stroke: var(--moss); stroke-width: 16; stroke-linecap: round; stroke-dasharray: 100; animation: 12s var(--ease-calm) infinite both; }
+.a3-arc--85 { stroke-dashoffset: 15; animation-name: a3-85; }
+.a3-arc--67 { stroke-dashoffset: 33; animation-name: a3-67; animation-delay: 0.6s; }
+@keyframes a3-85 { 0%, 4% { stroke-dashoffset: 100; opacity: 1; } 36%, 86% { stroke-dashoffset: 15; opacity: 1; } 96%, 100% { stroke-dashoffset: 15; opacity: 0; } }
+@keyframes a3-67 { 0%, 4% { stroke-dashoffset: 100; opacity: 1; } 36%, 86% { stroke-dashoffset: 33; opacity: 1; } 96%, 100% { stroke-dashoffset: 33; opacity: 0; } }
+.a3-num { font-family: var(--serif) !important; font-weight: 600; font-size: 64px; fill: var(--moss) !important; }
+
+/* ---------- 04 Problem ---------- */
+.a4-fill { transform-box: fill-box; transform-origin: left center; animation: 14s var(--ease-calm) infinite both; }
+.a4-fill--1, .a4-fill--2 { fill: rgba(var(--forest-rgb), 0.5); }
+.a4-fill--3 { fill: var(--moss); }
+.a4-fill--1 { animation-name: a4-f1; }
+.a4-fill--2 { animation-name: a4-f2; }
+.a4-fill--3 { animation-name: a4-f3; }
+@keyframes a4-f1 { 0%, 4% { transform: scaleX(0); opacity: 1; } 24%, 86% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes a4-f2 { 0%, 12% { transform: scaleX(0); opacity: 1; } 32%, 86% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes a4-f3 { 0%, 20% { transform: scaleX(0); opacity: 1; } 34%, 86% { transform: scaleX(1); opacity: 1; } 96%, 100% { transform: scaleX(1); opacity: 0; } }
+.a4-price { font-weight: 600; animation: 14s var(--ease-calm) infinite both; }
+.a4-price--1 { animation-name: a4-p1; }
+.a4-price--2 { animation-name: a4-p2; }
+.a4-price--3 { animation-name: a4-p3; }
+@keyframes a4-p1 { 0%, 18% { opacity: 0; } 26%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes a4-p2 { 0%, 26% { opacity: 0; } 34%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes a4-p3 { 0%, 32% { opacity: 0; } 40%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
+.a4-glow { fill: rgba(var(--lime-rgb), 0.16); stroke: rgba(var(--lime-rgb), 0.9); stroke-width: 2; animation: a4-glow 14s var(--ease-calm) infinite both; }
+@keyframes a4-glow { 0%, 44% { opacity: 0; } 54%, 84% { opacity: 1; } 94%, 100% { opacity: 0; } }
+
+/* ---------- 05 How it works ---------- */
+.anim-loop { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-lg); align-items: center; padding: var(--s-lg); }
+.anim-loop .steps { margin: 0; }
+
+/* ---------- 06 Case study ---------- */
+.a6-line { fill: none; stroke: var(--forest); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: a6-line 16s var(--ease-calm) infinite both; }
+@keyframes a6-line { 0%, 6% { stroke-dashoffset: 1; opacity: 1; } 44%, 86% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.a6-area { fill: url(#a6-area); animation: a6-area 16s var(--ease-calm) infinite both; }
+@keyframes a6-area { 0%, 30% { opacity: 0; } 48%, 86% { opacity: 1; } 96%, 100% { opacity: 0; } }
+.a6-start { fill: var(--forest); }
+.a6-start-label { animation: a6-start 16s var(--ease-calm) infinite both; }
+@keyframes a6-start { 0%, 2% { opacity: 0; } 8%, 30% { opacity: 1; } 40%, 100% { opacity: 0; } }
+.a6-end { fill: var(--lime); transform-box: fill-box; transform-origin: center; animation: a6-end 16s var(--ease-calm) infinite both; }
+@keyframes a6-end { 0%, 42% { opacity: 0; transform: scale(0.4); } 48%, 86% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; } }
+.a6-chip { animation: 16s var(--ease-calm) infinite both; }
+.a6-chip--1 { animation-name: a6-c1; }
+.a6-chip--2 { animation-name: a6-c2; }
+.a6-chip--3 { animation-name: a6-c3; }
+@keyframes a6-c1 { 0%, 48% { opacity: 0; transform: translateY(10px); } 54%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes a6-c2 { 0%, 55% { opacity: 0; transform: translateY(10px); } 61%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes a6-c3 { 0%, 62% { opacity: 0; transform: translateY(10px); } 68%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+
+/* ---------- 07 Industries ---------- */
+.a7-orbit { fill: none; stroke: rgba(var(--forest-rgb), 0.12); stroke-width: 2; stroke-dasharray: 3 9; stroke-linecap: round; }
+.a7-bg { fill: var(--linen); stroke: rgba(var(--forest-rgb), 0.14); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: a7-bg 14s var(--ease-calm) infinite both; animation-delay: calc(var(--i) * 2s); }
+.a7-ico { color: var(--forest); animation: a7-ico 14s var(--ease-calm) infinite both; animation-delay: calc(var(--i) * 2s); }
+.a7-spoke { stroke: rgba(var(--lime-rgb), 0.9); stroke-width: 2; opacity: 0; animation: a7-spoke 14s var(--ease-calm) infinite both; animation-delay: calc(var(--i) * 2s); }
+.a7-node .a7-spoke { transform: none; }
+.a7-name { font-family: var(--serif) !important; font-weight: 600; font-size: 28px; opacity: 0; animation: a7-name 14s var(--ease-calm) infinite both; animation-delay: calc(var(--i) * 2s); }
+@keyframes a7-bg {
+  0% { fill: var(--linen); stroke: rgba(var(--forest-rgb), 0.14); transform: scale(1); }
+  3%, 12% { fill: var(--forest); stroke: var(--forest); transform: scale(1.12); }
+  15%, 100% { fill: var(--linen); stroke: rgba(var(--forest-rgb), 0.14); transform: scale(1); }
+}
+@keyframes a7-ico { 0% { color: var(--forest); } 3%, 12% { color: var(--linen); } 15%, 100% { color: var(--forest); } }
+@keyframes a7-spoke { 0% { opacity: 0; } 3%, 12% { opacity: 1; } 15%, 100% { opacity: 0; } }
+@keyframes a7-name { 0% { opacity: 0; transform: translateY(6px); } 3%, 12% { opacity: 1; transform: none; } 14.2%, 100% { opacity: 0; transform: translateY(-4px); } }
+
+/* ---------- 08 About ---------- */
+.a8 { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s-xl); align-items: center; padding: var(--s-xl) var(--s-xl) var(--s-xl) var(--s-lg); }
+.a8-mark { width: 100%; max-width: 260px; margin: 0 auto; overflow: visible; }
+/* Drawn with a dash, then the dash is dropped so the closed ring has no seam. */
+.a8-ring { fill: none; stroke: var(--forest); stroke-width: 43.659; stroke-dasharray: none; animation: a8-ring 14s var(--ease-calm) infinite both; }
+@keyframes a8-ring {
+  0%, 4% { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 1; }
+  29.9% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 1; }
+  30%, 86% { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 1; }
+  96%, 100% { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; }
+}
+.a8-sat { fill: var(--lime); transform-box: fill-box; transform-origin: center; animation: a8-sat 14s var(--ease-calm) infinite both; }
+@keyframes a8-sat { 0%, 26% { opacity: 0; transform: translate(-21px, 21px) scale(0.6); } 38%, 86% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+.a8-quote { font-family: var(--serif); font-weight: 600; font-size: clamp(1.6rem, 1.8vw + 1rem, 2.6rem); line-height: 1.25; color: var(--forest); max-width: 22ch; margin-bottom: var(--s-sm); }
+.a8-word { display: inline-block; animation: a8-word 14s var(--ease-calm) infinite both; animation-delay: calc(1.6s + var(--i) * 0.28s); }
+@keyframes a8-word { 0% { opacity: 0; transform: translateY(10px); } 6%, 80% { opacity: 1; transform: none; } 88%, 100% { opacity: 0; transform: none; } }
+.a8-by { animation: a8-by 14s var(--ease-calm) infinite both; }
+@keyframes a8-by { 0%, 50% { opacity: 0; } 58%, 92% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
+/* ---------- 09 Final call ---------- */
+.anim-svg--short { max-height: 460px; }
+.a9-firm { fill: rgba(var(--forest-rgb), 0.3); }
+.a9-you { font-weight: 600; }
+.a9-out { animation: a9-out 14s var(--ease-calm) infinite both; opacity: 0; }
+@keyframes a9-out {
+  0%, 16% { opacity: 1; transform: none; }
+  30%, 88% { opacity: 0; transform: translateX(70px); }
+  96%, 100% { opacity: 1; transform: none; }
+}
+.a9-in { animation: a9-in 14s var(--ease-calm) infinite both; }
+@keyframes a9-in {
+  0%, 30% { opacity: 0; transform: translateX(-70px); }
+  44%, 84% { opacity: 1; transform: none; }
+  92%, 100% { opacity: 0; transform: none; }
+}
+.a9-glow { fill: rgba(var(--lime-rgb), 0.22); animation: a9-glow 14s var(--ease-calm) infinite both; }
+@keyframes a9-glow { 0%, 42% { opacity: 0; } 50%, 84% { opacity: 1; } 92%, 100% { opacity: 0; } }
+.anim-cta { animation: a9-cta 14s var(--ease-calm) infinite both; }
+@keyframes a9-cta {
+  0%, 50% { box-shadow: 0 0 0 0 rgba(var(--lime-rgb), 0); }
+  58% { box-shadow: 0 8px 34px rgba(var(--lime-rgb), 0.6), 0 0 0 8px rgba(var(--lime-rgb), 0.2); }
+  70%, 100% { box-shadow: 0 0 0 0 rgba(var(--lime-rgb), 0); }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .anim-loop { grid-template-columns: 1fr; padding: var(--s-md) var(--s-sm); }
+  .a8 { grid-template-columns: 1fr; gap: var(--s-md); padding: var(--s-lg) var(--s-md); }
+  .a8-mark { max-width: 160px; }
+}
+
+/* Small screens: the scenes scale down to ~40%, so their labels scale up to stay legible. */
+@media (max-width: 680px) {
+  .a-label, .a1-you { font-size: 26px; }
+  .a-title { font-size: 34px; }
+  .a-body { font-size: 28px; }
+  .a-small { font-size: 22px; }
+  .a-caption { font-size: 24px; }
+  .a-chip-text { font-size: 22px; }
+  .a6-chip .a-chip-text { font-size: 20px; }
+  .a7-name { font-size: 32px; }
+  .anim-svg text.a-small[y="250"] { font-size: 16px; }
+}
+
+/* ---------- Reduced motion: show the settled frame, no movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .anim-stage *, .anim-cta { animation: none !important; }
+  .a7-node[style="--i:0"] .a7-bg { fill: var(--forest); stroke: var(--forest); }
+  .a7-node[style="--i:0"] .a7-ico { color: var(--linen); }
+  .a7-node[style="--i:0"] .a7-spoke, .a7-name[style="--i:0"] { opacity: 1; }
+  .a9-out { opacity: 0; }
+}

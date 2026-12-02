@@ -17,6 +17,8 @@ export default defineConfig({
         { src: 'GSAP/dist', dest: '.' },
         { src: 'vendor', dest: '.' },
         { src: 'assets/logo.png', dest: '.' },
+        // Referenced from inside inline SVG (<image href>), which Vite doesn't rewrite.
+        { src: 'assets/leapsphere-icon.svg', dest: '.' },
         { src: 'robots.txt', dest: '.' },
         { src: 'sitemap.xml', dest: '.' },
       ],
@@ -37,10 +39,14 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
-        'why-us': resolve(__dirname, 'why-us/index.html'),
         'how-we-work': resolve(__dirname, 'how-we-work/index.html'),
-        faq: resolve(__dirname, 'faq/index.html'),
+        pricing: resolve(__dirname, 'pricing/index.html'),
         about: resolve(__dirname, 'about/index.html'),
+        partners: resolve(__dirname, 'partners/index.html'),
+        assessment: resolve(__dirname, 'assessment/index.html'),
+        kit: resolve(__dirname, 'kit/index.html'),
+        book: resolve(__dirname, 'book/index.html'),
+        animations: resolve(__dirname, 'animations/index.html'),
         privacy: resolve(__dirname, 'privacy/index.html'),
         terms: resolve(__dirname, 'terms/index.html'),
         'brand-questionnaire': resolve(__dirname, 'brand-questionnaire/index.html'),

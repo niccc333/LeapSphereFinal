@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>Book your free 20 minutes | LeapSphere</title>
+  <meta name="description" content="Book a free 20-minute call. We go through your assessment answers and show you where you stand.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://www.leapsphere.com/book/">
+  <meta name="theme-color" content="#F6F6EE">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LeapSphere">
+  <meta property="og:title" content="Book your free 20 minutes | LeapSphere">
+  <meta property="og:description" content="Book a free 20-minute call. We go through your assessment answers and show you where you stand.">
+  <meta property="og:url" content="https://www.leapsphere.com/book/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/leapsphere-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../vendor/lenis.css">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav nav--minimal" id="nav">
+    <div class="nav__glass" aria-hidden="true"></div>
+    <a class="nav__brand" href="../" aria-label="LeapSphere home">
+      <img src="../assets/leapsphere-logo.svg" alt="LeapSphere" width="1391" height="248">
+    </a>
+  </header>
+
+  <main id="main">
+
+    <section class="hero hero--page" aria-labelledby="hero-title" data-book>
+      <div class="hero__bg" aria-hidden="true"><img src="../assets/morning-light.jpg" alt="" width="1672" height="941" fetchpriority="high" decoding="async"></div>
+      <div class="wrap split" style="align-items:start">
+        <div>
+          <h1 id="hero-title" class="reveal">Book your free 20 minutes<span class="dot">.</span></h1>
+          <p class="lead reveal">We go through your answers and show you where you stand. Pick a time that suits you and we'll confirm it by email today.</p>
+          <ol class="timeline reveal">
+            <li><b>The call</b>20 minutes. We go through your answers and show you where you stand.</li>
+            <li><b>Within a week</b>We look at your site and your market.</li>
+            <li><b>The walkthrough</b>We go through what we found, booked at the end of the call.</li>
+          </ol>
+        </div>
+        <!-- Swap the time picker for a calendar embed (Cal.com, Calendly) when one is ready. -->
+        <form class="card card--plain reveal" data-form data-book-form action="https://formspree.io/f/mbgdapyj" method="POST">
+          <input type="hidden" name="_subject" value="New 20-minute call request">
+          <input type="hidden" name="form" value="Book 20 minutes">
+          <input type="hidden" name="sector" value="">
+          <input type="hidden" name="size" value="">
+          <input type="hidden" name="goal" value="">
+          <fieldset class="field" style="border:0;padding:0;margin:0">
+            <legend>Pick a day</legend>
+            <div class="chips" data-days style="margin-top:var(--s-2xs)">
+              <label class="chip"><input type="radio" name="day" value="Next business day" required checked>Next business day</label>
+            </div>
+          </fieldset>
+          <fieldset class="field" style="border:0;padding:0">
+            <legend>Pick a time (Eastern)</legend>
+            <div class="chips" style="margin-top:var(--s-2xs)">
+              <label class="chip"><input type="radio" name="time" value="9:00" checked required>9:00</label>
+              <label class="chip"><input type="radio" name="time" value="10:30" required>10:30</label>
+              <label class="chip"><input type="radio" name="time" value="13:00" required>13:00</label>
+              <label class="chip"><input type="radio" name="time" value="14:30" required>14:30</label>
+              <label class="chip"><input type="radio" name="time" value="16:00" required>16:00</label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="bk-name">Name</label><input class="input" id="bk-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="bk-email">Work email</label><input class="input" id="bk-email" type="email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="bk-company">Company</label><input class="input" id="bk-company" name="company" autocomplete="organization"></div>
+          <div class="field"><label for="bk-site">Website</label><input class="input" id="bk-site" name="website" inputmode="url" autocomplete="url" placeholder="yourfirm.com"></div>
+          <p class="caption" style="margin-top:var(--s-sm)">Sector, size and goal carry over from your answers.</p>
+          <div class="actions"><button class="btn" type="submit">Book your 20 minutes</button></div>
+          <p class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="confirmation" aria-labelledby="done-title" data-book-done hidden>
+      <div class="wrap wrap--measure">
+        <span class="accent-line" aria-hidden="true"></span>
+        <h2 id="done-title" tabindex="-1">You're booked<span class="dot">.</span></h2>
+        <p class="lead" data-book-when></p>
+        <ol class="timeline">
+          <li><b>Today</b>A confirmation from the person taking your call.</li>
+          <li><b>The call</b>20 minutes. We go through your answers and show you where you stand.</li>
+          <li><b>Within a week</b>We look at your site and your market.</li>
+          <li><b>The walkthrough</b>We go through what we found, booked at the end of the call.</li>
+        </ol>
+        <div class="next-links"><a class="link" href="../kit/">Back to your kit</a><a class="link" href="../how-we-work/">How it works</a></div>
+      </div>
+    </section>
+
+  </main>
+  <div class="page-end">
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <nav class="footer__nav" aria-label="Footer">
+        <ul>
+          <li><a href="../">Home</a></li>
+          <li><a href="../how-we-work/">How We Work</a></li>
+          <li><a href="../pricing/">Pricing</a></li>
+          <li><a href="../about/">About Us</a></li>
+          <li><a href="../partners/">Partners</a></li>
+        </ul>
+      </nav>
+      <img class="footer__logo" src="../assets/leapsphere-logo.svg" alt="LeapSphere" width="1391" height="248" loading="lazy">
+      <ul class="footer__legal">
+        <li><a href="../privacy/">Privacy</a></li>
+        <li><a href="../privacy/">Manage Cookies</a></li>
+        <li><a href="../terms/">Terms</a></li>
+      </ul>
+    </div>
+  </footer>
+  </div>
+
+  <script defer src="../GSAP/dist/gsap.min.js"></script>
+  <script defer src="../GSAP/dist/ScrollTrigger.min.js"></script>
+  <script defer src="../vendor/lenis.min.js"></script>
+  <script defer src="../js/site.js"></script>
+</body>
+</html>

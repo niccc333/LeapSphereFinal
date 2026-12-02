@@ -2,66 +2,57 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>document.documentElement.classList.add('js')</script>
-  <title>About LeapSphere | Our Mission and Founders</title>
-  <meta name="description" content="Meet LeapSphere's co-founders, Samuel Brassard and Nicolas Romero, and the mission behind our marketing intelligence system for growing, expertise-based businesses.">
+  <title>About | LeapSphere</title>
+  <meta name="description" content="We started LeapSphere to give every business the chance to grow. Meet the founders, Samuel Brassard and Nicolas Romero.">
   <link rel="canonical" href="https://www.leapsphere.com/about/">
   <meta name="theme-color" content="#F6F6EE">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LeapSphere">
-  <meta property="og:title" content="About LeapSphere | Our Mission and Founders">
-  <meta property="og:description" content="Meet LeapSphere's co-founders, Samuel Brassard and Nicolas Romero, and the mission behind our marketing intelligence system for growing, expertise-based businesses.">
+  <meta property="og:title" content="About | LeapSphere">
+  <meta property="og:description" content="We started LeapSphere to give every business the chance to grow. Meet the founders, Samuel Brassard and Nicolas Romero.">
   <meta property="og:url" content="https://www.leapsphere.com/about/">
   <meta name="twitter:card" content="summary">
 
   <link rel="icon" type="image/svg+xml" href="../assets/leapsphere-icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../vendor/lenis.css">
-  <link rel="stylesheet" href="../css/style.css">
-
+  <link rel="stylesheet" href="../css/site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "url": "https://www.leapsphere.com/about/",
     "name": "About LeapSphere",
-    "description": "Meet LeapSphere's co-founders, Samuel Brassard and Nicolas Romero, and the mission behind our marketing intelligence system for growing, expertise-based businesses.",
-    "mainEntity": { "@id": "https://www.leapsphere.com/#organization" }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "@id": "https://www.leapsphere.com/#organization",
-    "name": "LeapSphere",
-    "url": "https://www.leapsphere.com",
-    "logo": "https://www.leapsphere.com/assets/logo.png",
-    "description": "LeapSphere is a marketing intelligence company that runs the eleven functions of a marketing department as one continuous system for expertise-based businesses.",
-    "sameAs": [
-      "https://www.linkedin.com/company/leapsphere",
-      "https://twitter.com/leapsphere"
-    ],
-    "founder": [
-      {
-        "@type": "Person",
-        "name": "Samuel Brassard",
-        "jobTitle": "Co-Founder & CEO",
-        "email": "samuel@leapsphere.ai",
-        "sameAs": "https://www.linkedin.com/in/samuel-brassard-1741371aa/"
-      },
-      {
-        "@type": "Person",
-        "name": "Nicolas Romero",
-        "jobTitle": "Co-Founder & COO",
-        "email": "nicolas@leapsphere.ai",
-        "sameAs": "https://www.linkedin.com/in/nicolasdavidromero/"
-      }
-    ]
+    "url": "https://www.leapsphere.com/about/",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "LeapSphere",
+      "url": "https://www.leapsphere.com",
+      "logo": "https://www.leapsphere.com/assets/logo.png",
+      "email": "hello@leapsphere.ai",
+      "description": "LeapSphere runs the whole marketing department for owner-led firms as one system: strategists consult, Adam does the work, and your people keep the decisions.",
+      "sameAs": [
+        "https://www.linkedin.com/company/leapsphere"
+      ],
+      "founder": [
+        {
+          "@type": "Person",
+          "name": "Samuel Brassard",
+          "jobTitle": "Co-founder and CEO",
+          "sameAs": "https://www.linkedin.com/in/samuel-brassard-1741371aa/"
+        },
+        {
+          "@type": "Person",
+          "name": "Nicolas Romero",
+          "jobTitle": "Co-founder and COO",
+          "sameAs": "https://www.linkedin.com/in/nicolasdavidromero/"
+        }
+      ]
+    }
   }
   </script>
 </head>
@@ -71,121 +62,131 @@
   <header class="nav" id="nav">
     <div class="nav__glass" aria-hidden="true"></div>
     <a class="nav__brand" href="../" aria-label="LeapSphere home">
-      <img src="../assets/leapsphere-logo.svg" alt="LeapSphere" width="1106" height="185">
+      <img src="../assets/leapsphere-logo.svg" alt="LeapSphere" width="1391" height="248">
     </a>
-    <div class="nav__actions">
-      <a class="nav__cta" href="#" data-cta-open>Book a Call</a>
-      <button class="nav__menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <nav class="menu" id="menu" aria-label="Main" hidden>
-      <ul>
+    <nav aria-label="Main">
+      <ul class="nav__links">
         <li><a href="../">Home</a></li>
-        <li><a href="../why-us/">Why Us</a></li>
         <li><a href="../how-we-work/">How We Work</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
         <li><a href="../about/" aria-current="page">About Us</a></li>
-        <li><a href="../faq/">FAQ</a></li>
-        <li><a class="menu__cta" href="#" data-cta-open>Book a Discovery Call</a></li>
+        <li><a href="../partners/">Partners</a></li>
       </ul>
     </nav>
+    <div class="nav__end">
+      <a class="btn btn--forest nav__cta" href="../assessment/"><span class="nav__cta-full">Take the 5-minute digital health assessment</span><span class="nav__cta-short">Take the assessment</span></a>
+      <button class="nav__menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="nav__panel" id="menu" hidden>
+      <ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../how-we-work/">How We Work</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../about/" aria-current="page">About Us</a></li>
+        <li><a href="../partners/">Partners</a></li>
+      </ul>
+      <a class="btn" href="../assessment/">Take the 5-minute digital health assessment</a>
+    </div>
   </header>
 
   <main id="main">
 
-    <!-- Hero -->
-    <section class="hero hero--page">
-      <div class="container hero__inner">
-        <h1 class="hero__title page-title reveal">About Us</h1>
-        <p class="hero__sub reveal">Get empowered by a team of enthusiastic entrepreneurs.</p>
+    <section class="hero hero--page" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true"><img src="../assets/morning-light.jpg" alt="" width="1672" height="941" fetchpriority="high" decoding="async"></div>
+      <div class="wrap split">
+        <div>
+          <h1 id="hero-title" class="reveal">Why we started<span class="dot">.</span></h1>
+          <p class="lead reveal">We started LeapSphere to give every business the chance to grow. You shouldn't have to be a marketing expert for that. You put in the work to be great. You shouldn't lose out because no one can find you.</p>
+        </div>
+        <div class="card reveal" style="padding:var(--s-lg) var(--s-md)">
+          <span class="accent-line" aria-hidden="true"></span>
+          <p class="label">Our mission</p>
+          <p class="quote" style="font-size:clamp(1.5rem,1.2vw + 1rem,2rem)">To give every business the chance to grow<span class="dot">.</span></p>
+          <p>Great marketing has always belonged to the biggest budgets. Now, with AI guided by real expertise, the best work can win instead.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Mission & Founders -->
-    <section class="mission-section block" aria-labelledby="mission-title">
-      <div class="container container--narrow">
-        
-        <!-- Mission -->
-        <div class="mission-row reveal">
-          <div class="mission-row__left">
-            <h2 id="mission-title" class="mission__title">Our Mission</h2>
-          </div>
-          <div class="mission-row__right">
-            <p>To give every business the chance to grow.</p>
-            <p>Great marketing has always belonged to the biggest budgets. Now, with AI guided by real expertise, the best work can win instead. We built LeapSphere so a truly great firm can compete, grow, and express itself to its fullest.</p>
+    <section class="section section--tight" aria-label="Founder video">
+      <div class="wrap">
+        <div class="video-slot reveal">
+          <div>
+            <span class="video-slot__play"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M18 13v22l18-11z"/><circle class="ico__dot" cx="37" cy="11" r="4"/></svg></span>
+            <p class="label">Founder intro, coming soon</p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="mission-spacer reveal"></div>
-
-        <!-- Founders -->
-        <div class="founder-row reveal">
-          <div class="founder__info">
-            <h3 class="founder__name">Samuel Brassard</h3>
-            <span class="founder__title">Co-Founder &amp; CEO</span>
-          </div>
-          <div class="founder__links">
-            <a href="mailto:samuel@leapsphere.ai" class="founder__email">samuel@leapsphere.ai</a>
-            <a href="https://www.linkedin.com/in/samuel-brassard-1741371aa/" target="_blank" rel="noopener noreferrer" class="founder__social">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
-              LinkedIn
-            </a>
-          </div>
+    <section class="section" aria-labelledby="team-title">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="accent-line" aria-hidden="true"></span>
+          <h2 id="team-title" class="reveal">The founders<span class="dot">.</span></h2>
         </div>
-
-        <hr class="founder-divider reveal">
-
-        <div class="founder-row reveal">
-          <div class="founder__info">
-            <h3 class="founder__name">Nicolas Romero</h3>
-            <span class="founder__title">Co-Founder &amp; COO</span>
-          </div>
-          <div class="founder__links">
-            <a href="mailto:nicolas@leapsphere.ai" class="founder__email">nicolas@leapsphere.ai</a>
-            <a href="https://www.linkedin.com/in/nicolasdavidromero/" target="_blank" rel="noopener noreferrer" class="founder__social">
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
-              LinkedIn
-            </a>
-          </div>
+        <div class="grid grid--2">
+          <article class="reveal">
+            <div class="bio__portrait" aria-hidden="true"><span class="monogram">S</span></div>
+            <h3>Samuel Brassard</h3>
+            <p class="bio__role">Co-founder and CEO</p>
+            <p>Sam worked in agencies and saw the problem up close: good firms paying for pieces of marketing that never added up.</p>
+            <div class="bio__links">
+              <a class="link" href="mailto:samuel@leapsphere.ai">samuel@leapsphere.ai</a>
+              <a class="link" href="https://www.linkedin.com/in/samuel-brassard-1741371aa/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95V21H9z"/></svg> LinkedIn</a>
+            </div>
+          </article>
+          <article class="reveal">
+            <div class="bio__portrait" aria-hidden="true"><span class="monogram monogram--b">N</span></div>
+            <h3>Nicolas Romero</h3>
+            <p class="bio__role">Co-founder and COO</p>
+            <!-- Short bio to add. -->
+            <div class="bio__links">
+              <a class="link" href="mailto:nicolas@leapsphere.ai">nicolas@leapsphere.ai</a>
+              <a class="link" href="https://www.linkedin.com/in/nicolasdavidromero/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95V21H9z"/></svg> LinkedIn</a>
+            </div>
+          </article>
         </div>
+        <div class="actions reveal" style="margin-top:var(--s-lg)"><a class="link" href="../how-we-work/">See how it works</a></div>
+      </div>
+    </section>
 
+    <section class="section section--meadow" aria-label="Why it matters">
+      <div class="wrap">
+        <div class="stat reveal">
+          <span class="stat__num">85%</span>
+          <p class="stat__text" style="max-width:40ch">Buyers decide before they talk to anyone. 85% buy from the list they had on day one.</p>
+          <small>Bain, 2025</small>
+        </div>
       </div>
     </section>
 
   </main>
-
   <div class="page-end">
-    <section class="stand cta-final" aria-labelledby="cta-title">
-      <div class="container center">
-        <h2 id="cta-title" class="stand__title reveal">Let's Get Started Now</h2>
-        <p class="stand__lead reveal">We'll show you exactly where you're invisible right now, and how to fix it.</p>
-        <form class="cta-form reveal" action="" method="post">
-          <label class="visually-hidden" for="cta-email">Email address</label>
-          <input class="cta-form__input" id="cta-email" type="email" name="email" placeholder="enter your email" autocomplete="email" required>
-          <button class="cta-form__button" type="submit">Book a Discovery Call</button>
-        </form>
-      </div>
-    </section>
 
-    <footer class="footer">
-    <div class="container footer__inner">
+  <section class="horizon" aria-labelledby="final-title">
+    <div class="wrap">
+      <span class="accent-line accent-line--long" aria-hidden="true"></span>
+      <h2 id="final-title" class="reveal">Is a competitor on the shortlist instead of you?</h2>
+      <p class="lead reveal">Find out where firms like yours lose buyers before the first call. Takes about 5 minutes, and it's free.</p>
+      <div class="actions reveal"><a class="btn" href="../assessment/">Take the 5-minute digital health assessment</a></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
       <nav class="footer__nav" aria-label="Footer">
         <ul>
           <li><a href="../">Home</a></li>
-          <li><a href="../why-us/">Why Us</a></li>
           <li><a href="../how-we-work/">How We Work</a></li>
+          <li><a href="../pricing/">Pricing</a></li>
           <li><a href="../about/">About Us</a></li>
-          <li><a href="../faq/">FAQ</a></li>
+          <li><a href="../partners/">Partners</a></li>
         </ul>
       </nav>
-      <img class="footer__logo" src="../assets/leapsphere-logo.svg" alt="LeapSphere" width="1106" height="185" loading="lazy">
+      <img class="footer__logo" src="../assets/leapsphere-logo.svg" alt="LeapSphere" width="1391" height="248" loading="lazy">
       <ul class="footer__legal">
         <li><a href="../privacy/">Privacy</a></li>
-        <li><a href="../privacy/#cookies">Manage Cookies</a></li>
+        <li><a href="../privacy/">Manage Cookies</a></li>
         <li><a href="../terms/">Terms</a></li>
       </ul>
     </div>
@@ -195,6 +196,6 @@
   <script defer src="../GSAP/dist/gsap.min.js"></script>
   <script defer src="../GSAP/dist/ScrollTrigger.min.js"></script>
   <script defer src="../vendor/lenis.min.js"></script>
-  <script defer src="../js/main.js"></script>
+  <script defer src="../js/site.js"></script>
 </body>
 </html>
