@@ -1,3 +1,12 @@
+/* Leaopra: the brand's heading font (a modified Lora, SIL Open Font License) */
+@font-face {
+  font-family: "Leaopra";
+  src: url("../assets/fonts/leaopra-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --porcelain: #F6F6EE;
   --grey: #F0F2D2;
@@ -13,6 +22,7 @@
   --text: var(--forest);
   --text-soft: rgba(var(--forest-rgb), 0.82);
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Leaopra", "Lora", Georgia, "Times New Roman", serif;
 
   --w-max: 1200px;
   --w-narrow: 720px;
@@ -61,7 +71,7 @@ body {
 
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
 h2 { font-size: clamp(1.566rem, 1.2vw + 1.188rem, 2.052rem); margin-bottom: 1.08rem; }
 h3 { font-size: 1.08rem; font-weight: 600; }
 p { margin: 0 0 1em; color: var(--text-soft); }
@@ -205,56 +215,58 @@ em { font-style: italic; font-weight: 500; }
   .nav.is-past-hero { --end-right: 300px; }
 }
 
-.nav__menu-btn {
-  display: grid;
-  gap: 3.2px;
-  width: 38.9px;
-  height: 38.9px;
-  padding: 0 10.8px;
-  place-content: center;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
+/* Main links: always visible, centred between the logo and the CTA */
+.nav__links { margin: 0 auto; }
+.nav__links ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 1.2vw, 14px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-.nav__menu-btn span {
+.nav__links a {
   display: block;
-  width: 15.1px;
-  height: 1.6px;
-  background: var(--forest);
-  transition: transform 0.35s var(--ease), opacity 0.2s;
-}
-.nav__menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(4.9px) rotate(45deg); }
-.nav__menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.nav__menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-4.9px) rotate(-45deg); }
-
-.menu {
-  position: absolute;
-  top: calc(100% + 10.8px);
-  right: 0;
-  min-width: 270px;
-  padding: 15.1px;
-  border: 1.1px solid rgba(var(--moss-rgb), 0.55);
-  border-radius: 25.9px;
-  background: rgba(var(--porcelain-rgb), 0.96);
-  -webkit-backdrop-filter: blur(15.1px) saturate(170%);
-  backdrop-filter: blur(15.1px) saturate(170%);
-  box-shadow: inset 0 1.1px 0 rgba(255, 255, 255, 0.9), 0 19.4px 43.2px rgba(var(--forest-rgb), 0.12);
-  opacity: 0;
-  transform: translateY(-6.5px);
-  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
-}
-.menu.is-open { opacity: 1; transform: none; }
-.menu ul { margin: 0; padding: 0; list-style: none; }
-.menu a {
-  display: block;
-  padding: 9.7px 15.1px;
-  border-radius: 15.1px;
+  padding: 0.45em 0.9em;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap;
   text-decoration: none;
-  font-size: 1.026rem;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
 }
-.menu a:hover, .menu a[aria-current="page"] { background: rgba(var(--moss-rgb), 0.22); }
-.menu .menu__cta { margin-top: 6.5px; text-align: center; border: 1.1px solid rgba(var(--moss-rgb), 0.7); }
+.nav__links a:hover { background: rgba(var(--moss-rgb), 0.22); }
+.nav__links a[aria-current="page"] { background: rgba(var(--moss-rgb), 0.3); color: var(--forest); }
+
+/* Wide screens: links sit in the exact centre of the bar */
+@media (min-width: 1100px) {
+  .nav__links { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+/* Mid widths: links flow between the logo and the CTA */
+@media (min-width: 901px) and (max-width: 1099px) {
+  .nav__links { margin: 0 clamp(8px, 2vw, 24px) 0 auto; }
+  .nav__links a { padding: 0.45em 0.7em; }
+}
+/* Smaller screens: links stay on the logo's row, right-aligned */
+@media (max-width: 900px) {
+  .nav__actions { display: none; }
+  .nav__links { flex: 1 1 auto; min-width: 0; margin: 0 -6px 0 14px; overflow-x: auto; scrollbar-width: none; }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__links ul { width: max-content; margin-left: auto; gap: 4px; }
+  .nav__links a { padding: 0.4em 0.65em; font-size: 0.9rem; }
+}
+/* Phones: smaller logo and links; if they still don't fit they scroll
+   sideways, with a fade at the right edge hinting there's more */
+@media (max-width: 600px) {
+  .nav__brand { flex: none; transform: none; }
+  .nav__links {
+    margin-left: 10px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+  }
+  .nav__links ul { gap: 0; padding-right: 18px; }
+  .nav__links a { padding: 0.35em 0.5em; font-size: 0.8rem; }
+}
 
 /* ---------- Sections ---------- */
 .hero {
@@ -921,7 +933,7 @@ em { font-style: italic; font-weight: 500; }
   --section-gap: calc(max(0px, (100svh - 285px) / 2) + clamp(86.4px, 14vh, 172.8px));
 }
 .adam { text-align: left; }
-/* Text on the left; on the right, the "Introducing ADAM" heading sits in the
+/* Text on the left; on the right, the "Introducing Adam" heading sits in the
    glowing core of the loop diagram. The heading, the copy and the loop are
    separate elements (so the heading still comes first in reading order), and
    the heading and the loop share one grid cell. */
@@ -953,7 +965,7 @@ em { font-style: italic; font-weight: 500; }
   background: none;
 }
 
-/* ---------- ADAM loop diagram ---------- */
+/* ---------- Adam loop diagram ---------- */
 .adam__loop {
   grid-area: loop;
   justify-self: center;
@@ -962,7 +974,7 @@ em { font-style: italic; font-weight: 500; }
   aspect-ratio: 1;
 }
 /* Halo behind the whole diagram: white while the bubble sits in the hero,
-   fading to the faint moss glow as it grows into the ADAM loop. Two stacked
+   fading to the faint moss glow as it grows into the Adam loop. Two stacked
    layers whose opacity initAdamOrbit cross-fades on scroll, so the browser
    composites the fade instead of repainting the gradients every frame. */
 .adam__halo {
@@ -991,7 +1003,7 @@ em { font-style: italic; font-weight: 500; }
 .adam__rings { inset: 0; }
 .adam__ring--outer { inset: 0; border: 1.1px solid rgba(var(--forest-rgb), 0.1); }
 .adam__ring--inner { inset: 15.5%; border: 1.1px solid rgba(var(--forest-rgb), 0.08); }
-/* The green bubble: pale centre, moss rim, soft glow. Used for the ADAM core
+/* The green bubble: pale centre, moss rim, soft glow. Used for the Adam core
    and for the static hero bubble shown when motion is off. */
 .adam__core,
 .hero__orb::before {
@@ -1136,9 +1148,9 @@ em { font-style: italic; font-weight: 500; }
   padding: clamp(86.4px, 14vh, 172.8px) 0 0;
 }
 
-/* ---------- Home hero: copy on the left, ADAM bubble on the right ----------
+/* ---------- Home hero: copy on the left, Adam bubble on the right ----------
    Uses the same columns, gap and --loop size as .adam__inner so the bubble
-   lines up exactly with the ADAM loop it grows into (see initAdamOrbit). */
+   lines up exactly with the Adam loop it grows into (see initAdamOrbit). */
 /* Same centred glow as the base .hero::before, at about a quarter the opacity. */
 .home .hero::before {
   background: radial-gradient(62% 60% at 50% 46%,
@@ -1175,8 +1187,8 @@ em { font-style: italic; font-weight: 500; }
   width: var(--loop);
   aspect-ratio: 1;
 }
-/* Same size as the ADAM core at the hero scale (54% x 0.65). Hidden when JS
-   runs, because then the real ADAM loop is moved up here instead. */
+/* Same size as the Adam core at the hero scale (54% x 0.65). Hidden when JS
+   runs, because then the real Adam loop is moved up here instead. */
 .hero__orb::before {
   content: "";
   position: absolute;

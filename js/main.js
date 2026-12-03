@@ -15,7 +15,6 @@
   // reCAPTCHA rejects unlisted domains (e.g. localhost), so skip it in local dev.
   const isLocalDev = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(location.hostname);
 
-  initMenu();
   initCtaModal();
   initFooterForms();
   initQuestionnaire();
@@ -177,56 +176,6 @@
     track.addEventListener('scroll', updateArrows, { passive: true });
     window.addEventListener('resize', updateArrows, { passive: true });
     updateArrows();
-  }
-
-  function initMenu() {
-    const btn = document.getElementById('menu-btn');
-    const menu = document.getElementById('menu');
-    if (!btn || !menu) return;
-
-    const setOpen = (open) => {
-      btn.setAttribute('aria-expanded', String(open));
-      btn.setAttribute('aria-label', open
-        ? (isFr ? 'Fermer le menu' : 'Close menu')
-        : (isFr ? 'Ouvrir le menu' : 'Open menu'));
-      if (open) {
-        menu.hidden = false;
-        requestAnimationFrame(() => {
-          if (btn.getAttribute('aria-expanded') === 'true') menu.classList.add('is-open');
-        });
-      } else {
-        menu.classList.remove('is-open');
-        setTimeout(() => { if (!menu.classList.contains('is-open')) menu.hidden = true; }, 300);
-      }
-    };
-
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-    if (canHover) {
-      let closeTimer;
-      const cancelClose = () => clearTimeout(closeTimer);
-      const scheduleClose = () => {
-        cancelClose();
-        closeTimer = setTimeout(() => setOpen(false), 180);
-      };
-      const openNow = () => { cancelClose(); setOpen(true); };
-
-      btn.addEventListener('mouseenter', openNow);
-      menu.addEventListener('mouseenter', cancelClose);
-      btn.addEventListener('mouseleave', scheduleClose);
-      menu.addEventListener('mouseleave', scheduleClose);
-    } else {
-      btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-    }
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-    document.addEventListener('click', (e) => {
-      if (btn.getAttribute('aria-expanded') === 'true' && !nav.contains(e.target)) setOpen(false);
-    });
   }
 
   // Loads reCAPTCHA v3 once and resolves with the grecaptcha API.
@@ -499,10 +448,10 @@
     }, 4500);
   }
 
-  // Home: the ADAM loop starts in the hero as a small green bubble (only its
-  // core showing). While the page scrolls from the hero to the ADAM section
+  // Home: the Adam loop starts in the hero as a small green bubble (only its
+  // core showing). While the page scrolls from the hero to the Adam section
   // it holds still on screen, grows, and the rings and functions fade in.
-  // Once it reaches its own spot in the ADAM section it scrolls normally.
+  // Once it reaches its own spot in the Adam section it scrolls normally.
   function initAdamOrbit() {
     const slot = document.querySelector('.hero__orb');
     const loop = document.querySelector('.adam__loop');
