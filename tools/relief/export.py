@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image
 from clay import bake, down, finish, light
 from plates import PLATES
+from tint import WALL
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'relief')
 
@@ -48,10 +49,9 @@ def picture(rgb):
 def still(m, rest=.34, left=400):
     """The hero carving at rest, for browsers that can't run the live version. Stored
     for `mix-blend-mode: hard-light`, so mid grey leaves the wall as it is."""
-    wall = np.array([240, 240, 228]) / 255
     lit = light(m, rest)[:, left:]
-    layer = np.where(lit <= wall, lit / (2 * wall), 1 - (1 - lit) / (2 * (1 - wall)))
-    bright = (lit > wall).any(-1, keepdims=True)
+    layer = np.where(lit <= WALL, lit / (2 * WALL), 1 - (1 - lit) / (2 * (1 - WALL)))
+    bright = (lit > WALL).any(-1, keepdims=True)
     layer = np.where(bright, layer.mean(-1, keepdims=True), layer)
     im = picture(layer)
     return im.resize((round(im.width * .8), round(im.height * .8)), Image.LANCZOS)

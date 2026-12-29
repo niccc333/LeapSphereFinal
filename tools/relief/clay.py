@@ -6,6 +6,7 @@ onto a plaster panel. Units are design pixels; z is height off the wall.
 """
 import numpy as np
 from scipy import ndimage as ndi
+from tint import SHADE, WALL
 
 TAU = np.pi * 2
 
@@ -326,7 +327,7 @@ def bake(h, slope=1.0):
     return dict(h=h, nx=nx, ny=ny, nz=nz, ao=ao.astype(np.float32), hz=hz.astype(np.float32))
 
 
-def light(m, s=1.0, shine=0.7, wall=(240, 240, 228)):
+def light(m, s=1.0, shine=0.7):
     """The shader's lighting (CARVE in js/relief.js) on a flat wall, as 0..1 RGB.
     s is how far the carving stands out: 0 is flush, 1 is fully carved."""
     up = np.maximum(m['nz'], .12)
@@ -344,5 +345,5 @@ def light(m, s=1.0, shine=0.7, wall=(240, 240, 228)):
     dark = np.clip(dark / (1 + .85 * dark) / .68, 0, .92)[..., None]
     glow = np.maximum(L - 1, 0)
     glow = ((1 - np.exp(-glow * glow / (glow + .03) * 7)) * shine)[..., None]
-    shaded = lerp(np.array(wall) / 255, np.array([.300, .320, .215]), dark)
+    shaded = lerp(WALL, SHADE, dark)
     return lerp(shaded, 1.0, glow)

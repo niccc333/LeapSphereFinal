@@ -224,10 +224,12 @@
     float bright = max(L - 1.0, 0.0);
     bright = (1.0 - exp(-bright * bright / (bright + 0.03) * 7.0)) * uShine;
 
-    // Lime pigment lingers in the creases while a carving sinks back.
+    // Green pigment lingers in the creases while a carving sinks back.
     float pigment = clamp((trail.g - trail.r) * 1.5, 0.0, 1.0) * smoothstep(0.03, 0.34, 1.0 - ao) * (1.0 - hush);
 
-    vec3 shade = mix(vec3(0.300, 0.320, 0.215), vec3(0.560, 0.600, 0.090), pigment * 0.8);
+    // On the wall the shadows show in the hue of --moss, and the pigment in the hue
+    // of --leaf (see tools/relief/tint.py).
+    vec3 shade = mix(vec3(0.315, 0.336, 0.032), vec3(0.478, 0.621, 0.175), pigment * 0.8);
     float a = clamp(dark / 0.68 + pigment * 0.16, 0.0, 0.92);
     a += (hash(gl_FragCoord.xy) - 0.5) / 255.0 * step(0.002, a);
     outColor = vec4(shade * a, a) + vec4(vec3(1.0), 1.0) * bright * (1.0 - a);
