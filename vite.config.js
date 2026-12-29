@@ -17,6 +17,8 @@ export default defineConfig({
         { src: 'GSAP/dist', dest: '.' },
         { src: 'vendor', dest: '.' },
         { src: 'assets/logo.png', dest: '.' },
+        // Loaded by js/relief.js at runtime, so Vite can't see them.
+        { src: 'assets/relief/*.avif', dest: '.' },
         { src: 'robots.txt', dest: '.' },
         { src: 'sitemap.xml', dest: '.' },
       ],

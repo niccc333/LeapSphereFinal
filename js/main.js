@@ -64,7 +64,6 @@
 
   initOptionsReveal();
   initAdamOrbit();
-  initHeroTyping();
   initLossTyping();
 
   // Draws the options divider line as the section scrolls, and fades each row
@@ -417,110 +416,13 @@
     });
   }
 
-  // Keeps retyping the adjective before "clients" every 4.5 seconds, cycling
-  // through the list below. The rest of the title is static, with no typing.
-  // The word is backspaced from its end, then the next one typed from its start.
-  function initHeroTyping() {
-    const cycleEl = document.getElementById('hero-cycle');
-    if (!cycleEl) return;
-
-    const phrases = isFr
-      ? ['idéaux', 'convaincus', 'fidèles', 'ambassadeurs']
-      : ['right', 'paying', 'recurring', 'referring'];
-    let i = 0;
-
-    setInterval(() => {
-      const prev = phrases[i];
-      i = (i + 1) % phrases.length;
-      const next = phrases[i];
-      const state = { chars: prev.length };
-      gsap.timeline({ defaults: { ease: 'none' } })
-        .to(state, {
-          duration: 0.6,
-          chars: 0,
-          onUpdate: () => { cycleEl.textContent = prev.slice(0, Math.round(state.chars)); },
-        })
-        .to(state, {
-          duration: 1,
-          chars: next.length,
-          onUpdate: () => { cycleEl.textContent = next.slice(0, Math.round(state.chars)); },
-        });
-    }, 4500);
-  }
-
-  // Home: the Adam loop starts in the hero as a small green bubble (only its
-  // core showing). While the page scrolls from the hero to the Adam section
-  // it holds still on screen, grows, and the rings and functions fade in.
-  // Once it reaches its own spot in the Adam section it scrolls normally.
+  // Pause the Adam loop's looping CSS animations while it is off screen.
   function initAdamOrbit() {
-    const slot = document.querySelector('.hero__orb');
     const loop = document.querySelector('.adam__loop');
-    const intro = document.querySelector('.adam__intro');
-    if (!slot || !loop || !intro) return;
-
-    const HERO_SCALE = 0.65;
-    const pair = [loop, intro];
-    const extras = loop.querySelectorAll('.adam__ring, .adam__track');
-    const nodes = loop.querySelectorAll('.adam__nodes li');
-    const haloGreen = loop.querySelector('.adam__halo--green');
-    const haloWhite = loop.querySelector('.adam__halo--white');
-
-    // Page coordinates of an element's centre, ignoring transforms.
-    const centre = (el) => {
-      let x = el.offsetWidth / 2;
-      let y = el.offsetHeight / 2;
-      for (let n = el; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
-      return { x, y };
-    };
-    let offset = { x: 0, y: 0 };
-    const measure = () => {
-      const from = centre(slot);
-      const to = centre(loop);
-      offset = { x: from.x - to.x, y: from.y - to.y };
-      return offset;
-    };
-
-    const clamp = gsap.utils.clamp(0, 1);
-    const grow = gsap.parseEase('power2.inOut');
-    // 0..1 progress of a step that starts at `at` and lasts `len`.
-    const step = (p, at, len) => clamp((p - at) / len);
-
-    // p runs 0 -> 1 from the top of the page until the loop reaches its own
-    // place. The move is linear and 1:1 with the scroll, so it cancels the
-    // scroll exactly and the loop holds still on screen.
-    const render = (p) => {
-      gsap.set(pair, {
-        x: offset.x * (1 - p),
-        y: offset.y * (1 - p),
-        scale: HERO_SCALE + (1 - HERO_SCALE) * grow(step(p, 0.25, 0.6)),
-      });
-      // Halo goes from white in the hero to the moss glow as it grows
-      // (an opacity cross-fade, so it doesn't repaint on every scroll frame).
-      const green = step(p, 0.1, 0.5);
-      gsap.set(haloGreen, { opacity: green });
-      gsap.set(haloWhite, { opacity: 1 - green });
-      gsap.set(extras, { opacity: step(p, 0.5, 0.45) });
-      nodes.forEach((li, i) => gsap.set(li, { opacity: step(p, 0.6 + i * 0.03, 0.25) }));
-      gsap.set(intro, { opacity: step(p, 0.65, 0.3) });
-    };
-
-    ScrollTrigger.create({
-      start: 0,
-      end: () => Math.max(1, -measure().y),
-      onUpdate: (self) => render(self.progress),
-      onRefresh: (self) => render(self.progress),
-    });
-    measure();
-    render(0);
-    // The loop now sits in the hero, so the CSS placeholder bubble can go.
-    root.classList.add('adam-ready');
-
-    // Pause the looping CSS animations while the diagram is off screen.
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        loop.classList.toggle('is-offscreen', !entry.isIntersecting);
-      }).observe(loop);
-    }
+    if (!loop || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([entry]) => {
+      loop.classList.toggle('is-offscreen', !entry.isIntersecting);
+    }).observe(loop);
   }
 
   // Types out the loss section title once it scrolls into view.
@@ -531,12 +433,31 @@
     const text = titleEl.textContent;
     titleEl.textContent = '';
 
+    // The AI answer stays hidden until the query has been "searched".
+    const answer = document.getElementById('loss-answer');
+    const searchBtn = document.querySelector('.loss__search');
+    const parts = answer
+      ? answer.querySelectorAll('.loss__stat')
+      : [];
+    if (answer) {
+      gsap.set(answer, { autoAlpha: 0, y: 12 });
+      gsap.set(parts, { autoAlpha: 0, y: 10 });
+    }
+
     ScrollTrigger.create({
       trigger: titleEl,
       start: 'top 85%',
       once: true,
       onEnter: () => {
-        gsap.to(titleEl, { duration: Math.max(0.8, text.length * 0.06), text, ease: 'none' });
+        const tl = gsap.timeline();
+        tl.to(titleEl, { duration: Math.max(0.8, text.length * 0.06), text, ease: 'none' });
+        if (searchBtn) {
+          tl.to(searchBtn, { scale: 0.88, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.inOut' }, '+=0.25');
+        }
+        if (answer) {
+          tl.to(answer, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '+=0.15')
+            .to(parts, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.18, ease: 'power3.out' }, '-=0.3');
+        }
       },
     });
   }

@@ -13,11 +13,13 @@
   --moss: #C0C655;
   --olive: #787A2F;
   --forest: #303906;
+  --leaf: #769215;
 
   --porcelain-rgb: 246, 246, 238;
   --moss-rgb: 192, 198, 85;
   --forest-rgb: 48, 57, 6;
   --olive-rgb: 120, 122, 47;
+  --leaf-rgb: 118, 146, 21;
 
   --text: var(--forest);
   --text-soft: rgba(var(--forest-rgb), 0.82);
@@ -553,7 +555,7 @@ em { font-style: italic; font-weight: 500; }
 
   .loss__bar { padding-left: 1.08rem; }
   .loss .loss__title { font-size: 1.3rem; }
-  .loss__body { padding-left: 1.08rem; }
+  .loss__stats { grid-template-columns: minmax(0, 20rem); }
   .loss__search { width: 2.3rem; height: 2.3rem; }
   .services__tab { flex: 1 1 auto; }
 
@@ -756,8 +758,33 @@ em { font-style: italic; font-weight: 500; }
   background: var(--olive);
   color: var(--porcelain);
 }
-.loss__body { max-width: 44rem; margin: 1.728rem 0 0; padding-left: 1.5rem; }
-.loss__body p:last-child { margin-bottom: 0; }
+/* AI-style answer under the search bar. */
+.loss__answer { margin: clamp(2.2rem, 5vw, 3.5rem) 0 0; }
+/* Two equal columns, centred, so both stats sit the same distance from the middle. */
+.loss__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 20rem));
+  justify-content: center;
+  gap: 2rem clamp(3rem, 12vw, 10rem);
+}
+.loss__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  text-align: center;
+}
+.loss__num {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 3vw + 1.4rem, 3.6rem);
+  line-height: 1;
+  color: var(--forest);
+}
+.loss__desc { color: var(--text-soft); }
+.loss__src { margin-top: 0.3rem; font-size: 0.8rem; font-style: normal; color: var(--text-soft); }
+.loss__src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.loss__src a:hover { color: var(--forest); }
 
 /* ---------- Iceberg: content is only the tip ---------- */
 .depth { padding: clamp(86.4px, 14vh, 172.8px) 0; }
@@ -917,7 +944,8 @@ em { font-style: italic; font-weight: 500; }
 .home {
   --section-gap: calc(max(0px, (100svh - 285px) / 2) + clamp(86.4px, 14vh, 172.8px));
 }
-.adam { text-align: left; }
+/* The spinning tracks are wider than a phone screen at some angles. */
+.adam { overflow-x: clip; text-align: left; }
 /* Text on the left; on the right, the "Introducing Adam" heading sits in the
    glowing core of the loop diagram. The heading, the copy and the loop are
    separate elements (so the heading still comes first in reading order), and
@@ -988,10 +1016,8 @@ em { font-style: italic; font-weight: 500; }
 .adam__rings { inset: 0; }
 .adam__ring--outer { inset: 0; border: 1.1px solid rgba(var(--forest-rgb), 0.1); }
 .adam__ring--inner { inset: 15.5%; border: 1.1px solid rgba(var(--forest-rgb), 0.08); }
-/* The green bubble: pale centre, moss rim, soft glow. Used for the Adam core
-   and for the static hero bubble shown when motion is off. */
-.adam__core,
-.hero__orb::before {
+/* The green bubble: pale centre, moss rim, soft glow. */
+.adam__core {
   background: radial-gradient(circle closest-side,
     rgba(var(--moss-rgb), 0.2) 0%,
     rgba(var(--moss-rgb), 0.28) 45%,
@@ -1133,81 +1159,109 @@ em { font-style: italic; font-weight: 500; }
   padding: clamp(86.4px, 14vh, 172.8px) 0 0;
 }
 
-/* ---------- Home hero: copy on the left, Adam bubble on the right ----------
-   Uses the same columns, gap and --loop size as .adam__inner so the bubble
-   lines up exactly with the Adam loop it grows into (see initAdamOrbit). */
-/* Same centred glow as the base .hero::before, at about a quarter the opacity. */
-.home .hero::before {
-  background: radial-gradient(62% 60% at 50% 46%,
-    rgba(var(--moss-rgb), 0.15) 0%,
-    rgba(var(--moss-rgb), 0.07) 42%,
-    rgba(var(--moss-rgb), 0) 74%);
-}
-.home .hero__inner {
-  --loop: min(100%, 440px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.5rem, 3vw, 3.24rem);
-  text-align: left;
-}
-/* The copy may run past the first column; the bubble is only the centre of
-   the loop area, so there is room before it. */
-.home .hero__content { grid-column: 1 / -1; grid-row: 1; max-width: 78%; }
-/* 97% of the base .hero__title size (the old centred hero). */
-.home .hero__title {
-  max-width: none;
-  margin: 0 0 0.6em;
-  font-size: calc(0.97 * clamp(2.052rem, 2.6vw + 1.08rem, 3.348rem));
-}
-.hero__accent { color: var(--olive); }
-/* Pushed out to the container edge (into the gutter) to leave room for the
-   full-size title; initAdamOrbit measures it, so the loop still lands in place. */
-.hero__orb {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
-  margin-right: calc(-1 * var(--gutter));
-  position: relative;
-  width: var(--loop);
-  aspect-ratio: 1;
-}
-/* Same size as the Adam core at the hero scale (54% x 0.65). Hidden when JS
-   runs, because then the real Adam loop is moved up here instead. */
-.hero__orb::before {
-  content: "";
+/* ---------- Relief: carvings in the page background ----------
+   js/relief.js adds one canvas behind all content. It follows the scroll and
+   draws the bas-reliefs hidden in every [data-relief] section. */
+.relief {
   position: absolute;
-  inset: 32.45%;
-  border-radius: 50%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  pointer-events: none;
 }
-/* Shown until initAdamOrbit has moved the real loop into the hero, so the
-   bubble is there from first paint even while the scripts are loading. */
-.adam-ready .hero__orb::before { visibility: hidden; }
-/* French copy is longer: smaller title and subtitle, narrower text column,
-   and the bubble nudged further right so they don't run into it. The hero
-   clips sideways so the nudged bubble slot never adds a horizontal scroll. */
-.home .hero { overflow-x: clip; }
-@media (min-width: 761px) {
-  /* Wide enough for "vous attire des clients ambassadeurs" on one line. */
-  html[lang="fr"] .home .hero__content { max-width: 76%; }
-  html[lang="fr"] .home .hero__title {
-    font-size: calc(0.87 * clamp(2.052rem, 2.6vw + 1.08rem, 3.348rem));
-  }
-  html[lang="fr"] .home .hero__sub {
-    font-size: calc(0.88 * clamp(1.08rem, 0.5vw + 0.972rem, 1.296rem));
-  }
-  html[lang="fr"] .hero__orb { margin-right: calc(-1 * var(--gutter) - 40px); }
+
+/* ---------- Home hero: "Morning light" ----------
+   A plaster wall in soft morning light: the linen photo blurred until only its
+   light is left, palest behind the copy on the left. It melts into the page
+   colour at the foot, and sits below the relief canvas so the carvings rise
+   out of it. */
+.hero--light::before {
+  z-index: -2;
+  background:
+    url("../assets/relief/plaster.webp") center / 512px,
+    url("../assets/relief/daylight.webp") center / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(#000 56%, transparent);
+  mask-image: linear-gradient(#000 56%, transparent);
 }
+/* Still version, for browsers that can't run the live one: no WebGL, no AVIF,
+   no JavaScript, or data saver on. Mid grey in the image leaves the wall as is. */
+.hero--light::after {
+  --still: min(77.3vw, 130.8vh);
+  position: absolute;
+  inset: 0 0 -10%;
+  z-index: -1;
+  background: url("../assets/relief/garden-still.webp") no-repeat;
+  background-position: right calc(var(--still) * -0.03) top calc(50vh - var(--still) * 0.404);
+  background-size: var(--still) auto;
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+}
+.relief-still .hero--light::after,
+:root:not(.js):not(.relief-live) .hero--light::after { content: ""; }
+/* No room for the dove beside the headline: only the garden, under the copy. */
+@media (max-width: 1199px), (max-aspect-ratio: 6/5) {
+  .hero--light::after {
+    bottom: calc(var(--still) * -0.059);
+    background-position: right bottom;
+    -webkit-mask-image: linear-gradient(to top, #000 calc(var(--still) * 0.36), transparent calc(var(--still) * 0.404));
+    mask-image: linear-gradient(to top, #000 calc(var(--still) * 0.36), transparent calc(var(--still) * 0.404));
+  }
+}
+@media (max-width: 959px), (max-aspect-ratio: 6/5) {
+  .hero--light::after { --still: clamp(680px, 179vw, 1251px); }
+}
+@media print, (prefers-contrast: more) {
+  .relief,
+  .hero--light::after { display: none; }
+}
+.hero--light .hero__inner { text-align: left; }
+.hero--light .hero__content { max-width: 860px; }
+.hero--light .hero__title {
+  max-width: none;
+  margin: 0 0 28px;
+  font-size: clamp(2.4rem, 3.4vw + 1rem, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--forest);
+}
+.hero__accent { color: var(--leaf); }
+.hero--light .hero__sub {
+  max-width: 620px;
+  margin: 0 0 44px;
+  color: #4D5530;
+  font-size: clamp(1.15rem, 0.6vw + 1rem, 1.375rem);
+  font-weight: 300;
+  line-height: 1.5;
+}
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 30px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), background-color 0.3s;
+}
+.hero__btn:hover { transform: translateY(-2px); }
+.hero__btn--primary {
+  background: var(--leaf);
+  color: var(--porcelain);
+  font-weight: 600;
+}
+.hero__btn--primary:hover { box-shadow: 0 6.5px 26px rgba(var(--leaf-rgb), 0.35); }
+.hero__btn--ghost {
+  border-color: rgba(var(--forest-rgb), 0.35);
+  color: var(--forest);
+  font-weight: 500;
+}
+.hero__btn--ghost:hover { background: rgba(var(--porcelain-rgb), 0.6); }
 @media (max-width: 760px) {
-  .home .hero__inner {
-    --loop: min(82vw, 340px);
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .home .hero__content { grid-column: 1; max-width: none; }
-  /* Shorter box (same centre) so the bubble doesn't leave a big gap. */
-  .hero__orb { grid-column: 1; grid-row: 2; justify-self: center; margin-right: 0; aspect-ratio: auto; height: calc(var(--loop) * 0.5); }
-  .hero__orb::before { inset: auto; top: 50%; left: 50%; width: calc(var(--loop) * 0.351); aspect-ratio: 1; transform: translate(-50%, -50%); }
+  .hero__btn { padding: 14px 24px; font-size: 1rem; }
 }
 .home .loss,
 .home .depth,
@@ -1231,7 +1285,13 @@ em { font-style: italic; font-weight: 500; }
   border: 0;
 }
 
-.page-end {
+.page-end { position: relative; }
+/* On its own layer below the relief canvas, so the garland shows over it. */
+.page-end::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   background: linear-gradient(180deg,
     var(--porcelain) 0%,
     var(--porcelain) 8%,
