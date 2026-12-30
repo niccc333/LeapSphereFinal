@@ -2,8 +2,9 @@
 
    Every section marked with data-relief="<name>" hides a carving (several names
    can be listed, separated by spaces). The wall looks bare until the pointer
-   passes over it; the carving then rises out of the wall and sinks back. Touch
-   screens have no pointer, so there it rises as it scrolls into view.
+   passes over it; the carving then rises out of the wall and sinks back, and
+   bends like water where the pointer moves fast. Touch screens have no pointer,
+   so there it rises as it scrolls into view.
 
    One WebGL canvas sits behind the content, follows the scroll, and only draws
    while something is moving. The lighting maps in assets/relief are baked by
@@ -126,10 +127,12 @@
   uniform vec4 uCrop;      // same corners in sculpt units
   uniform vec2 uCanvas;    // canvas size in CSS px
   uniform float uFlip;     // -1 on screen, 1 when drawing into the trail
+  uniform float uBleed;    // how far to draw past the edges, in px
   out vec2 vPx;
   out vec2 vUnit;
   void main() {
     vec2 q = vec2(gl_VertexID & 1, gl_VertexID >> 1);
+    q += (q * 2.0 - 1.0) * uBleed / uRect.zw;
     vPx = uRect.xy + q * uRect.zw;
     vUnit = mix(uCrop.xy, uCrop.zw, q);
     vec2 c = vPx / uCanvas * 2.0 - 1.0;
@@ -160,26 +163,27 @@
   uniform vec2 uPage;      // page position of the canvas corner
   uniform vec4 uCrop;
   uniform vec4 uFeather;   // left, top, right, bottom, in units
-  uniform float uBlur;     // map texels per screen pixel, rounded up to a power of two
+  uniform float uScale;    // px per unit
+  uniform float uLevel;    // mip level that matches one screen pixel
   uniform float uRest;     // how far it stands out without the pointer
   uniform float uShine;
-  uniform vec4 uHush[16];  // text boxes in canvas px, where the relief stays low
+  uniform float uBleed;    // the furthest the surface can be pulled, in px
+  uniform vec4 uHush[24];  // text boxes in canvas px, where the relief stays low
   uniform int uHushCount;
   in vec2 vPx;
   in vec2 vUnit;
   out vec4 outColor;
   ${NOISE}
-  float tile(vec2 t, vec2 at, vec2 span) {
-    vec2 px = uBlur * 0.5 / vec2(textureSize(uMap, 0));     // stay clear of the next tile
-    return texture(uMap, clamp(at + t * span, at + px, at + span - px), -0.4).r;
+  float tile(vec2 t, vec2 at, vec2 span, float level) {
+    vec2 px = exp2(ceil(max(level, 0.0)) - 1.0) / vec2(textureSize(uMap, 0));     // stay clear of the next tile
+    return textureLod(uMap, clamp(at + t * span, at + px, at + span - px), level).r;
   }
   float slope(float v) {
     float c = (v * 255.0 - 128.0) / 127.0;
     return sign(c) * c * c;
   }
   void main() {
-    vec2 t = vUnit / uSize;
-    vec2 trail = texture(uTrail, vPx / uCanvas).rg;
+    vec4 trail = texture(uTrail, vPx / uCanvas);
     if (max(trail.r, uRest) < 0.004) { outColor = vec4(0.0); return; }
 
     // How far this spot stands out of the wall: 0 is flush, 1 is fully carved.
@@ -195,16 +199,30 @@
     }
     float s = mix(uRest, 0.9, under) * (1.0 - 0.9 * hush);
     vec4 edge = vec4(vUnit - uCrop.xy, uCrop.zw - vUnit) / max(uFeather, 0.001);
-    edge = smoothstep(0.0, 1.0, edge);
+    edge = max(smoothstep(0.0, 1.0, edge), step(uFeather, vec4(0.0)));
     s *= edge.x * edge.y * edge.z * edge.w;
     if (s < 0.004) { outColor = vec4(0.0); return; }
 
-    vec2 n = vec2(slope(tile(t, vec2(0.0), vec2(0.5))), slope(tile(t, vec2(0.5, 0.0), vec2(0.5))));
-    float ao = tile(t, vec2(0.0, 0.5), vec2(0.5));
-    float hz = tile(t, vec2(0.5, 0.5), vec2(0.25));
-    float h = tile(t, vec2(0.5, 0.75), vec2(0.25));
-    hz = 1.2 * hz / max(1.0 - hz, 0.02);
-    h = h * h * 64.0;
+    // Where the pointer has pulled the surface along, this spot shows what lay
+    // further back. The surface gives less the further it is stretched, and averaging
+    // the last third of the way softens fast moves.
+    vec2 pull = trail.ba / (1.0 + length(trail.ba) / uBleed);
+    float smear = length(pull) * 0.35;
+    float looks = clamp(ceil(smear / 3.0), 1.0, 12.0);
+    float level = max(uLevel, log2((smear + 0.01) / looks / uScale) - 0.5) - 0.4;
+    vec2 n = vec2(0.0);
+    float ao = 0.0, hz = 0.0, h = 0.0;
+    for (float i = 0.5; i < looks; i++) {
+      vec2 t = (vUnit - pull / uScale * mix(0.65, 1.0, i / looks)) / uSize;
+      if (abs(t.y - 0.5) > 0.5) { ao += 1.0; continue; }     // bare wall above and below the map
+      n += vec2(slope(tile(t, vec2(0.0), vec2(0.5), level)), slope(tile(t, vec2(0.5, 0.0), vec2(0.5), level)));
+      ao += tile(t, vec2(0.0, 0.5), vec2(0.5), level);
+      float low = tile(t, vec2(0.5, 0.5), vec2(0.25), level - 1.0);
+      hz += 1.2 * low / max(1.0 - low, 0.02);
+      float up = tile(t, vec2(0.5, 0.75), vec2(0.25), level - 1.0);
+      h += up * up * 64.0;
+    }
+    n /= looks; ao /= looks; hz /= looks; h /= looks;
 
     // Morning light from the upper left, with the wall bouncing some back.
     const vec3 sun = vec3(-0.4429, -0.5668, 0.6947);
@@ -236,7 +254,8 @@
   }`;
 
   // Remembers where the pointer has been. r rises quickly and sinks slowly;
-  // g trails behind r and drives the pigment.
+  // g trails behind r and drives the pigment. b and a hold how hard the pointer has
+  // pulled the surface along, in px.
   const TRACE = `#version 300 es
   precision highp float;
   uniform sampler2D uPrev;
@@ -244,6 +263,7 @@
   uniform vec2 uShift;     // canvas movement since the last frame, in px
   uniform vec2 uFrom;
   uniform vec2 uTo;
+  uniform vec2 uPull;      // how far the pointer pulls the surface this frame, in px
   uniform float uRadius;
   uniform float uPress;
   uniform float uDt;
@@ -255,17 +275,27 @@
   void main() {
     vec2 drift = vec2(noise(vPx * 0.008 + uTime * 0.12), noise(vPx * 0.008 + 40.0 - uTime * 0.10)) - 0.5;
     vec2 q = (vPx + uShift + drift * uDt * 46.0) / uCanvas;
-    vec2 m = texture(uPrev, q).rg * step(0.0, q.y) * step(q.y, 1.0);
+    vec4 m = texture(uPrev, q) * step(0.0, q.y) * step(q.y, 1.0);
     vec2 ab = uTo - uFrom;
     float along = clamp(dot(vPx - uFrom, ab) / max(dot(ab, ab), 0.001), 0.0, 1.0);
-    float d = length(vPx - uFrom - ab * along) / uRadius;
-    d += (noise(vPx * 0.016 + uTime * 0.25) - 0.5) * 0.55;
+    float away = length(vPx - uFrom - ab * along);
+    float d = away / uRadius + (noise(vPx * 0.016 + uTime * 0.25) - 0.5) * 0.55;
     float brush = smoothstep(1.0, 0.12, d) * uPress;
     float speed = brush > m.r ? 1.0 - exp(-uDt / 0.24) : 1.0 - exp(-uDt / 1.7);
     m.r += (brush - m.r) * speed;
     m.r = max(m.r - uDt * 0.012 * step(brush, m.r), 0.0);
     m.g += (m.r - m.g) * (m.r > m.g ? 1.0 - exp(-uDt / 0.5) : 1.0 - exp(-uDt / 2.6));
-    outColor = vec4(m, 0.0, 1.0);
+
+    // The surface follows the pointer and swings back a little on either side, like
+    // water round a finger, with small waves running out from its path. Then it flows
+    // back, some parts sooner than others.
+    float reach = uRadius * 0.42;
+    float off = clamp(away / reach + (noise(vPx * 0.02 + uTime * 0.3) - 0.5) * 0.2, 0.0, 1.6);
+    float side = abs(dot(vPx - uFrom, vec2(-uPull.y, uPull.x))) / max(length(uPull), 0.001);
+    float grip = (1.0 - smoothstep(0.0, 1.6, off)) * (cos(off * 1.8) + 0.35 * cos(side * 0.1 - uTime * 8.0));
+    m.ba *= exp(-uDt / mix(0.22, 0.36, noise(vPx * 0.024 + 9.0)));
+    m.ba += uPull * grip * uPress * 1.6 * reach / (reach + length(ab));
+    outColor = m;
   }`;
 
   /* ---------- WebGL set-up ---------- */
@@ -287,8 +317,8 @@
   let texts = [];
   let lost = false;
 
-  const view = { w: 0, h: 0, over: 0, height: 0, dpr: 1, top: 0, doc: 0, quality: 1 };
-  const pointer = { x: 0, y: 0, px: 0, py: 0, press: 0, target: 0, seen: false };
+  const view = { w: 0, h: 0, over: 0, height: 0, dpr: 1, top: 0, doc: 0, quality: 1, radius: 0, bleed: 0 };
+  const pointer = { x: 0, y: 0, px: 0, py: 0, lastY: 0, press: 0, target: 0, seen: false };
   let awakeUntil = 0;
   let queued = 0;       // the frame waiting to be drawn, if any
   let steady = false;   // whether it follows straight on from the last one
@@ -386,6 +416,8 @@
     view.over = touch ? 220 : 140;
     view.doc = Math.ceil(document.body.getBoundingClientRect().height);
     view.height = Math.min(view.h + 2 * view.over, Math.max(view.doc, view.h));
+    view.radius = clamp(view.w * 0.155, 120, 260);     // how far round the pointer a carving rises
+    view.bleed = view.radius * 0.35;                   // the furthest the pointer can pull it
     const cap = Math.min(window.devicePixelRatio || 1, view.w < 760 ? 2 : 1.5) * view.quality;
     view.dpr = Math.min(cap, Math.sqrt(5e6 / (view.w * view.height)));
     const w = Math.round(view.w * view.dpr);
@@ -427,9 +459,10 @@
           w: (crop[2] - crop[0]) * spot.k,
           h: (crop[3] - crop[1]) * spot.k,
         });
+        const room = view.bleed + 60;
         piece.hush = texts
-          .filter((b) => b.x1 > piece.x - 60 && b.x0 < piece.x + piece.w + 60 && b.y1 > piece.y - 60 && b.y0 < piece.y + piece.h + 60)
-          .slice(0, 16);
+          .filter((b) => b.x1 > piece.x - room && b.x0 < piece.x + piece.w + room && b.y1 > piece.y - room && b.y0 < piece.y + piece.h + room)
+          .slice(0, 24);
         pieces.push(piece);
       });
     });
@@ -488,14 +521,32 @@
     gl.uniform1f(at.uFlip, 1);
     gl.uniform4f(at.uCrop, 0, 0, 1, 1);
     gl.uniform2f(at.uShift, 0, shift);
-    gl.uniform2f(at.uFrom, pointer.px, pointer.py - shift);
-    gl.uniform2f(at.uTo, pointer.x, pointer.y + window.scrollY - view.top);
-    gl.uniform1f(at.uRadius, clamp(view.w * 0.155, 120, 260));
+    const from = pointer.py - shift;
+    const to = pointer.y + window.scrollY - view.top;
+    gl.uniform2f(at.uFrom, pointer.px, from);
+    gl.uniform2f(at.uTo, pointer.x, to);
+    // The surface is pulled by a pointer that moves over it, but not by the page
+    // scrolling under a still mouse, or by a finger that takes the page along. A slow
+    // hand barely pulls.
+    const own = pointer.y - pointer.lastY;
+    const dx = pointer.x - pointer.px;
+    const dy = Math.abs(own) < Math.abs(to - from) ? own : to - from;
+    const speed = Math.hypot(dx, dy) / dt;
+    const hold = speed / (speed + 600);
+    gl.uniform2f(at.uPull, dx * hold, dy * hold);
+    gl.uniform1f(at.uRadius, view.radius);
     gl.uniform1f(at.uPress, pointer.press);
     gl.uniform1f(at.uDt, dt);
     gl.uniform1f(at.uTime, clock);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     trail.sides.reverse();
+  }
+
+  // Keeps the pointer's place for the next frame to start from.
+  function mark() {
+    pointer.px = pointer.x;
+    pointer.py = pointer.y + window.scrollY - view.top;
+    pointer.lastY = pointer.y;
   }
 
   // How far a carving stands out by itself: not at all if there is a pointer to
@@ -532,8 +583,7 @@
     if (!reducedMotion) {
       pointer.press += (pointer.target - pointer.press) * (1 - Math.exp(-dt / 0.18));
       traceStep(dt, shift);
-      pointer.px = pointer.x;
-      pointer.py = pointer.y + window.scrollY - view.top;
+      mark();
     }
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -547,6 +597,7 @@
     gl.uniform2f(at.uCanvas, view.w, view.height);
     gl.uniform2f(at.uPage, 0, view.top);
     gl.uniform1f(at.uFlip, -1);
+    gl.uniform1f(at.uBleed, view.bleed);
     gl.activeTexture(gl.TEXTURE1);
     gl.bindTexture(gl.TEXTURE_2D, trail.sides[0].tex);
     gl.uniform1i(at.uTrail, 1);
@@ -564,10 +615,11 @@
       gl.uniform4fv(at.uCrop, p.crop);
       gl.uniform4fv(at.uFeather, p.feather);
       gl.uniform2f(at.uSize, p.carving.w, p.carving.h);
-      gl.uniform1f(at.uBlur, 2 ** Math.max(0, Math.ceil(-Math.log2(p.k * view.dpr))));
+      gl.uniform1f(at.uScale, p.k);
+      gl.uniform1f(at.uLevel, -Math.log2(p.k * view.dpr));
       gl.uniform1f(at.uRest, standing(p, now));
       gl.uniform1f(at.uShine, p.carving.shine || 0.7);
-      const hush = new Float32Array(64);
+      const hush = new Float32Array(96);
       p.hush.forEach((b, i) => hush.set([b.x0, b.y0 - view.top, b.x1, b.y1 - view.top], i * 4));
       gl.uniform4fv(at.uHush, hush);
       gl.uniform1i(at.uHushCount, p.hush.length);
@@ -584,11 +636,7 @@
     const press = ({ clientX, clientY }) => {
       pointer.x = clientX;
       pointer.y = clientY;
-      if (!pointer.seen) {
-        pointer.seen = true;
-        pointer.px = pointer.x;
-        pointer.py = pointer.y + window.scrollY - view.top;
-      }
+      if (!pointer.seen) { pointer.seen = true; mark(); }
       pointer.target = 1;
       wake(SETTLE);
     };
